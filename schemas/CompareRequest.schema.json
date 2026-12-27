@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "left": {
+      "pattern": "^[0-9a-f]{32}$",
+      "title": "Left",
+      "type": "string"
+    },
+    "right": {
+      "pattern": "^[0-9a-f]{32}$",
+      "title": "Right",
+      "type": "string"
+    },
+    "relationship": {
+      "default": "alternate-render",
+      "enum": [
+        "alternate-render",
+        "unrelated-examples"
+      ],
+      "title": "Relationship",
+      "type": "string"
+    }
+  },
+  "required": [
+    "left",
+    "right"
+  ],
+  "title": "CompareRequest",
+  "type": "object"
+}

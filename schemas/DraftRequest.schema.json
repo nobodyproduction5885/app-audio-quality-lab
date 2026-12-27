@@ -1,0 +1,30 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "base_revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Base Revision",
+      "type": "integer"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Notes",
+      "type": "string"
+    },
+    "verdict": {
+      "default": "",
+      "enum": [
+        "GO",
+        "NO-GO",
+        "UNCERTAIN",
+        ""
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "title": "DraftRequest",
+  "type": "object"
+}

@@ -1,0 +1,6 @@
+# Standalone build backend lock for Windows CPython 3.13 AMD64 (GIL).
+# Keep in sync with pyproject.toml and requirements-dev.txt; hashes are from downloaded Windows artifacts.
+# Artifact identity: docs/DEPENDENCY-ARTIFACTS-WINDOWS.json.
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
+# Wheel building uses setuptools.build_meta; no separate wheel dependency.

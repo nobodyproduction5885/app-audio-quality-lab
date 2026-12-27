@@ -1,0 +1,3 @@
+-r requirements-dev.txt
+playwright==1.57.0
+# Install a browser separately through an authorized local toolchain.

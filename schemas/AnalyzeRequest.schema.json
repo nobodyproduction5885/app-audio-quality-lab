@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "profile_id": {
+      "maxLength": 100,
+      "title": "Profile Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "asset_id",
+    "profile_id"
+  ],
+  "title": "AnalyzeRequest",
+  "type": "object"
+}

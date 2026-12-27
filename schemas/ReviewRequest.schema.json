@@ -1,0 +1,92 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "draft_revision": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Draft Revision"
+    },
+    "verdict": {
+      "enum": [
+        "GO",
+        "NO-GO",
+        "UNCERTAIN"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Notes",
+      "type": "string"
+    },
+    "analysis_exposed": {
+      "default": true,
+      "title": "Analysis Exposed",
+      "type": "boolean"
+    },
+    "listening_condition": {
+      "default": "original-level",
+      "enum": [
+        "original-level",
+        "rms-attenuation-matched",
+        "not-recorded"
+      ],
+      "title": "Listening Condition",
+      "type": "string"
+    },
+    "start_seconds": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Start Seconds"
+    },
+    "end_seconds": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Seconds"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "verdict"
+  ],
+  "title": "ReviewRequest",
+  "type": "object"
+}

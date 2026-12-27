@@ -1,0 +1,154 @@
+{
+  "additionalProperties": false,
+  "description": "Versioned result envelope; nested measurements remain extensible dictionaries.",
+  "properties": {
+    "schema": {
+      "const": "nw.audio-lab.result/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "created_utc": {
+      "title": "Created Utc",
+      "type": "string"
+    },
+    "engine": {
+      "additionalProperties": true,
+      "title": "Engine",
+      "type": "object"
+    },
+    "asset": {
+      "additionalProperties": true,
+      "title": "Asset",
+      "type": "object"
+    },
+    "profile": {
+      "additionalProperties": true,
+      "title": "Profile",
+      "type": "object"
+    },
+    "execution": {
+      "const": "completed",
+      "title": "Execution",
+      "type": "string"
+    },
+    "technical_eligibility": {
+      "enum": [
+        "eligible-for-listening",
+        "ineligible"
+      ],
+      "title": "Technical Eligibility",
+      "type": "string"
+    },
+    "diagnostic_disposition": {
+      "enum": [
+        "no-advisory-findings",
+        "review-required",
+        "ineligible"
+      ],
+      "title": "Diagnostic Disposition",
+      "type": "string"
+    },
+    "human_acceptance": {
+      "const": "not-reviewed",
+      "title": "Human Acceptance",
+      "type": "string"
+    },
+    "delivery_compliance": {
+      "const": "not-assessed",
+      "title": "Delivery Compliance",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": true,
+      "title": "Metrics",
+      "type": "object"
+    },
+    "checks": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "silence_intervals": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Silence Intervals",
+      "type": "array"
+    },
+    "analysis_conditions": {
+      "additionalProperties": true,
+      "title": "Analysis Conditions",
+      "type": "object"
+    },
+    "plots": {
+      "additionalProperties": true,
+      "title": "Plots",
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "elapsed_seconds": {
+      "minimum": 0,
+      "title": "Elapsed Seconds",
+      "type": "number"
+    },
+    "reproducibility_key": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Reproducibility Key",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    }
+  },
+  "required": [
+    "schema",
+    "created_utc",
+    "engine",
+    "asset",
+    "profile",
+    "execution",
+    "technical_eligibility",
+    "diagnostic_disposition",
+    "human_acceptance",
+    "delivery_compliance",
+    "metrics",
+    "checks",
+    "findings",
+    "silence_intervals",
+    "analysis_conditions",
+    "plots",
+    "limitations",
+    "elapsed_seconds",
+    "reproducibility_key"
+  ],
+  "title": "Result",
+  "type": "object"
+}

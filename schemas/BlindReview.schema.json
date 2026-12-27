@@ -1,0 +1,36 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "preference": {
+      "enum": [
+        "A",
+        "B",
+        "NO-PREFERENCE",
+        "BOTH-NO-GO",
+        "UNCERTAIN"
+      ],
+      "title": "Preference",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Notes",
+      "type": "string"
+    },
+    "listening_condition": {
+      "default": "original-level",
+      "enum": [
+        "original-level",
+        "rms-attenuation-matched"
+      ],
+      "title": "Listening Condition",
+      "type": "string"
+    }
+  },
+  "required": [
+    "preference"
+  ],
+  "title": "BlindReview",
+  "type": "object"
+}
