@@ -1,6 +1,6 @@
 # Windows CPython 3.13 AMD64 (GIL) wheels; hashes are from downloaded artifacts.
 # Resolve/download on Windows, then install with --require-hashes --only-binary=:all:.
-# Artifact filenames and provenance: docs/DEPENDENCY-ARTIFACTS-WINDOWS.json.
+# The prior artifact inventory is external. Use the hashes below for this checkout.
 -r requirements.lock
 certifi==2026.10.19 \
     --hash=sha256:42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b

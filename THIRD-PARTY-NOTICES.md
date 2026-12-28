@@ -2,11 +2,11 @@
 
 The application source and application wheel do not bundle third-party dependency wheels, a Python runtime, FFmpeg, fonts, images, or copied DSP/UI source. Setup downloads dependencies under their own licenses. Task-local downloaded wheels and environments are qualification inputs, not application distribution contents. Preserve the original 0.1.0 wheel and its historical evidence separately.
 
-## Current Windows dependency inventory — 2026-10-29
+## Recorded Windows dependency inventory — 2026-10-29
 
-The current locks select ordinary GIL-enabled CPython 3.13 AMD64 Windows artifacts: 19 runtime packages in [requirements.lock](requirements.lock), plus 11 developer/build packages in [requirements-dev.txt](requirements-dev.txt). Their hashes were calculated from the downloaded wheels, then used for installation with `--require-hashes`. Exact filenames, hashes, and download provenance are recorded in [the Windows artifact inventory](docs/DEPENDENCY-ARTIFACTS-WINDOWS.json).
+The table records a specific qualification run. Recheck artifact hashes and license metadata against this checkout before distribution. The recorded locks selected ordinary GIL-enabled CPython 3.13 AMD64 Windows artifacts: 19 runtime packages in [requirements.lock](requirements.lock), plus 11 developer/build packages in [requirements-dev.txt](requirements-dev.txt). Their hashes were calculated from the downloaded wheels, then used for installation with `--require-hashes`. Exact filenames, hashes, and download provenance are recorded in the Windows artifact inventory (external qualification archive).
 
-`pip-licenses` 5.5.5 inspected the actual Windows development environment, including its bootstrap pip: all 31 installed distributions had an identified license and retained license text. The table records reported metadata; generic BSD labels are not a claim that every embedded component has the same license. Full license/notice text and native-wheel hashes are retained with [the Windows qualification evidence](docs/WINDOWS-QUALIFICATION-2026-10-29.md).
+`pip-licenses` 5.5.5 inspected the actual Windows development environment, including its bootstrap pip: all 31 installed distributions had an identified license and retained license text. The table records reported metadata; generic BSD labels are not a claim that every embedded component has the same license. Full license/notice text and native-wheel hashes are retained with the separate Windows qualification archive, which is excluded from this checkout.
 
 | Distribution | Version | Role | Observed license metadata |
 |---|---|---|---|
@@ -82,4 +82,4 @@ Test tooling is development-only: pytest, pytest-cov/coverage, httpx and transit
 
 No `libsndfile` binary is redistributed in this ZIP; the installed SoundFile wheel may include libsndfile. The exact decoder version is recorded in every result.
 
-Runtime packages are version-pinned, not artifact-hash-locked. No dependency vulnerability audit or clean Windows resolver installation was completed because outbound build downloads were unavailable. No claim of license clearance for a future bundled executable is made.
+In the historical 0.1.0 build, runtime packages were pinned only by version. No dependency vulnerability audit or clean Windows resolver installation was completed because outbound build downloads were unavailable. No claim of license clearance for a future bundled executable is made.
